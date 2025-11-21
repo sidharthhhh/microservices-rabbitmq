@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'producer_service'
+    static_configs:
+      - targets: ['producer-service:3000']
+
+  - job_name: 'worker_service'
+    static_configs:
+      - targets: ['worker-service:3001']
+
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq-exporter:9419']
